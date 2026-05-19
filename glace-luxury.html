@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GLACÉ — Luxury Collection</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Raleway:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D18A;
+    --gold-dim: #8C6D2F;
+    --black: #0A0A0A;
+    --black2: #111111;
+    --black3: #1A1A1A;
+    --off-white: #F5F0E8;
+    --white: #FFFFFF;
+    --text-muted: #888877;
+    --border: rgba(201,168,76,0.25);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--off-white);
+    font-family: 'Raleway', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ── CUSTOM CURSOR ── */
+  #cursor {
+    position: fixed; width: 10px; height: 10px;
+    background: var(--gold); border-radius: 50%;
+    pointer-events: none; z-index: 99999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+  }
+  #cursor-ring {
+    position: fixed; width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.6);
+    border-radius: 50%; pointer-events: none; z-index: 99998;
+    transform: translate(-50%,-50%);
+    transition: transform 0.18s cubic-bezier(.25,.46,.45,.94), width 0.3s, height 0.3s, opacity 0.3s;
+  }
+  body:hover #cursor { opacity: 1; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 28px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.5s, padding 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(20px);
+    padding: 18px 60px;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 300;
+    letter-spacing: 0.4em;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dim));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    color: var(--off-white); text-decoration: none;
+    font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase;
+    font-weight: 400; position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--gold);
+    transition: width 0.4s cubic-bezier(.25,.46,.45,.94);
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-right { display: flex; align-items: center; gap: 24px; }
+  .nav-icon { color: var(--off-white); font-size: 18px; cursor: pointer; transition: color 0.3s; }
+  .nav-icon:hover { color: var(--gold); }
+  .cart-badge {
+    background: var(--gold); color: var(--black);
+    font-size: 9px; font-weight: 600;
+    border-radius: 50%; width: 16px; height: 16px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; top: -8px; left: -8px;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    height: 100vh; position: relative; overflow: hidden;
+    display: flex; align-items: center;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 70%),
+                linear-gradient(135deg, #0A0A0A 0%, #141008 50%, #0A0A0A 100%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, black 0%, transparent 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2; padding: 0 60px;
+    max-width: 680px;
+  }
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: 0.5em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 24px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 40px; height: 1px;
+    background: var(--gold);
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(72px, 10vw, 130px);
+    font-weight: 300; line-height: 0.9;
+    letter-spacing: -0.02em;
+    margin-bottom: 32px;
+  }
+  .hero-title span {
+    background: linear-gradient(135deg, var(--off-white) 0%, var(--gold-light) 40%, var(--gold) 70%, var(--gold-dim) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    display: block;
+  }
+  .hero-title em {
+    font-style: italic; display: block;
+    background: linear-gradient(135deg, var(--gold-dim) 0%, var(--gold) 50%, var(--gold-light) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-desc {
+    font-size: 15px; line-height: 1.9; color: var(--text-muted);
+    max-width: 420px; margin-bottom: 48px;
+    font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 24px; align-items: center; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+    color: var(--black); padding: 16px 40px;
+    font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
+    font-weight: 500; border: none; cursor: pointer;
+    text-decoration: none; display: inline-block;
+    transition: all 0.4s; position: relative; overflow: hidden;
+  }
+  .btn-primary::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .btn-primary:hover::before { opacity: 1; }
+  .btn-primary span { position: relative; z-index: 1; }
+  .btn-ghost {
+    color: var(--gold); padding: 16px 0;
+    font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
+    font-weight: 400; background: none; border: none; cursor: pointer;
+    display: flex; align-items: center; gap: 12px;
+    transition: gap 0.3s;
+    text-decoration: none;
+  }
+  .btn-ghost:hover { gap: 20px; }
+  .btn-ghost::after { content: '→'; font-size: 16px; }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    background: var(--gold);
+    padding: 14px 0; overflow: hidden;
+    position: relative; z-index: 1;
+  }
+  .marquee-track {
+    display: flex; gap: 0; white-space: nowrap;
+    animation: marquee 22s linear infinite;
+  }
+  .marquee-track span {
+    color: var(--black); font-size: 11px;
+    letter-spacing: 0.4em; text-transform: uppercase;
+    font-weight: 500; padding: 0 40px;
+  }
+  .marquee-track .dot {
+    color: rgba(0,0,0,0.35); padding: 0; letter-spacing: 0;
+  }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── SECTION TITLES ── */
+  .section-label {
+    font-size: 10px; letter-spacing: 0.6em; text-transform: uppercase;
+    color: var(--gold); display: flex; align-items: center; gap: 14px;
+    margin-bottom: 20px;
+  }
+  .section-label::before { content: ''; display: block; width: 30px; height: 1px; background: var(--gold); }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 62px); font-weight: 300;
+    line-height: 1.1; margin-bottom: 16px;
+  }
+  .section-title .accent {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .section-sub {
+    font-size: 14px; color: var(--text-muted); line-height: 1.8;
+    max-width: 500px; font-weight: 300;
+  }
+
+  /* ── PRODUCTS SECTION ── */
+  #collection {
+    padding: 120px 60px;
+    position: relative;
+  }
+  #collection::before {
+    content: 'GLACÉ'; position: absolute;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 280px; font-weight: 300;
+    color: rgba(201,168,76,0.02);
+    top: 50%; left: 50%; transform: translate(-50%,-50%);
+    letter-spacing: 0.2em; pointer-events: none;
+    white-space: nowrap;
+  }
+  .collection-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 70px;
+  }
+  .filter-tabs { display: flex; gap: 0; }
+  .filter-tab {
+    padding: 10px 24px; font-size: 10px; letter-spacing: 0.25em;
+    text-transform: uppercase; font-weight: 400; cursor: pointer;
+    border: 1px solid var(--border); color: var(--text-muted);
+    background: transparent; transition: all 0.3s;
+    margin-left: -1px;
+  }
+  .filter-tab.active, .filter-tab:hover {
+    background: var(--gold); color: var(--black); border-color: var(--gold);
+    z-index: 1; position: relative;
+  }
+
+  /* ── PRODUCT GRID ── */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .product-card {
+    position: relative; overflow: hidden;
+    background: var(--black2);
+    cursor: pointer;
+    transition: transform 0.5s cubic-bezier(.25,.46,.45,.94);
+  }
+  .product-card:first-child {
+    grid-row: span 2;
+  }
+  .product-card:hover { z-index: 2; }
+  .product-3d-wrapper {
+    width: 100%; aspect-ratio: 1;
+    position: relative; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 40%, rgba(201,168,76,0.06) 0%, var(--black2) 70%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .product-card:first-child .product-3d-wrapper { aspect-ratio: 0.7; }
+  .product-3d-canvas {
+    width: 100%; height: 100%;
+    display: block;
+  }
+  .product-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,10,10,0.92) 0%, transparent 50%);
+    opacity: 0; transition: opacity 0.5s;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 32px;
+  }
+  .product-card:hover .product-overlay { opacity: 1; }
+  .product-info { padding: 20px 24px; border-top: 1px solid var(--border); }
+  .product-category {
+    font-size: 9px; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 8px; font-weight: 500;
+  }
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 300; margin-bottom: 6px;
+  }
+  .product-price {
+    font-size: 13px; color: var(--text-muted); letter-spacing: 0.05em;
+  }
+  .product-price strong {
+    color: var(--gold); font-weight: 400; font-size: 15px;
+    margin-right: 8px;
+  }
+  .overlay-btn {
+    display: inline-block; padding: 12px 24px;
+    border: 1px solid var(--gold); color: var(--gold);
+    font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+    font-weight: 400; text-decoration: none; cursor: pointer;
+    background: transparent; width: fit-content; margin-top: 12px;
+    transition: all 0.3s;
+  }
+  .overlay-btn:hover { background: var(--gold); color: var(--black); }
+
+  /* ── PRODUCT QUICK VIEW MODAL ── */
+  #modal-overlay {
+    position: fixed; inset: 0; z-index: 9000;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center;
+  }
+  #modal-overlay.open { display: flex; }
+  .modal-box {
+    background: var(--black2); border: 1px solid var(--border);
+    max-width: 960px; width: 90%; display: flex;
+    max-height: 90vh; overflow: hidden;
+    animation: modalIn 0.4s cubic-bezier(.25,.46,.45,.94);
+  }
+  @keyframes modalIn { from { opacity: 0; transform: translateY(30px) scale(0.97); } to { opacity: 1; transform: none; } }
+  .modal-3d { flex: 0 0 50%; min-height: 480px;
+    background: radial-gradient(ellipse at 50% 40%, rgba(201,168,76,0.1) 0%, var(--black3) 70%);
+    display: flex; align-items: center; justify-content: center; position: relative;
+  }
+  .modal-3d canvas { width: 100% !important; height: 100% !important; }
+  .modal-details {
+    flex: 1; padding: 48px 40px;
+    overflow-y: auto; display: flex; flex-direction: column;
+  }
+  .modal-close {
+    position: absolute; top: 20px; right: 20px;
+    background: none; border: none; color: var(--text-muted);
+    font-size: 20px; cursor: pointer; transition: color 0.3s; z-index: 1;
+  }
+  .modal-close:hover { color: var(--gold); }
+  .modal-cat {
+    font-size: 9px; letter-spacing: 0.5em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px; font-weight: 500;
+  }
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px; font-weight: 300; line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .modal-price-wrap { display: flex; align-items: baseline; gap: 12px; margin-bottom: 28px; }
+  .modal-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 300; color: var(--gold);
+  }
+  .modal-price-old { font-size: 16px; color: var(--text-muted); text-decoration: line-through; }
+  .modal-desc { font-size: 14px; color: var(--text-muted); line-height: 1.9; margin-bottom: 32px; font-weight: 300; }
+  .modal-divider { height: 1px; background: var(--border); margin: 24px 0; }
+  .modal-sizes { margin-bottom: 28px; }
+  .modal-sizes-label { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; }
+  .size-opts { display: flex; gap: 8px; flex-wrap: wrap; }
+  .size-opt {
+    padding: 8px 16px; border: 1px solid var(--border);
+    font-size: 12px; cursor: pointer; transition: all 0.2s; color: var(--off-white);
+    background: transparent;
+  }
+  .size-opt.sel, .size-opt:hover { border-color: var(--gold); color: var(--gold); }
+  .modal-add { width: 100%; padding: 18px; background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+    color: var(--black); border: none; font-size: 11px; letter-spacing: 0.3em;
+    text-transform: uppercase; font-weight: 500; cursor: pointer; transition: opacity 0.3s;
+    margin-bottom: 12px;
+  }
+  .modal-add:hover { opacity: 0.88; }
+  .modal-wish { width: 100%; padding: 14px;
+    background: transparent; border: 1px solid var(--border);
+    color: var(--off-white); font-size: 11px; letter-spacing: 0.3em;
+    text-transform: uppercase; font-weight: 400; cursor: pointer; transition: all 0.3s;
+  }
+  .modal-wish:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── FEATURE STRIP ── */
+  .features {
+    display: grid; grid-template-columns: repeat(4,1fr);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .feature-item {
+    padding: 48px 40px;
+    border-right: 1px solid var(--border);
+    position: relative; overflow: hidden;
+  }
+  .feature-item:last-child { border-right: none; }
+  .feature-item::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; width: 100%; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.5s cubic-bezier(.25,.46,.45,.94);
+  }
+  .feature-item:hover::before { transform: scaleX(1); }
+  .feature-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px; color: var(--gold); margin-bottom: 16px;
+    letter-spacing: 0.15em;
+  }
+  .feature-title { font-size: 15px; font-weight: 400; margin-bottom: 10px; letter-spacing: 0.05em; }
+  .feature-text { font-size: 13px; color: var(--text-muted); line-height: 1.8; font-weight: 300; }
+
+  /* ── ABOUT SECTION ── */
+  #about {
+    padding: 140px 60px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: center;
+  }
+  .about-visual {
+    position: relative; aspect-ratio: 0.8;
+    overflow: hidden;
+  }
+  .about-img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: sepia(10%) contrast(1.05);
+  }
+  .about-img-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, var(--black3) 0%, #1C1500 50%, var(--black3) 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-ornament {
+    position: absolute; top: -30px; right: -30px;
+    width: 120px; height: 120px;
+    border: 1px solid rgba(201,168,76,0.3);
+    animation: spinSlow 20s linear infinite;
+  }
+  @keyframes spinSlow { to { transform: rotate(360deg); } }
+  .about-tag {
+    position: absolute; bottom: 30px; left: -20px;
+    background: var(--gold);
+    padding: 20px 28px;
+  }
+  .about-tag-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px; font-weight: 300; color: var(--black);
+    line-height: 1; display: block;
+  }
+  .about-tag-label { font-size: 9px; letter-spacing: 0.4em; text-transform: uppercase; color: rgba(0,0,0,0.7); font-weight: 500; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+  .stat-item { padding: 20px 0; border-top: 1px solid var(--border); }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 300;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .stat-label { font-size: 11px; color: var(--text-muted); letter-spacing: 0.2em; text-transform: uppercase; margin-top: 4px; }
+
+  /* ── NEWSLETTER ── */
+  #newsletter {
+    padding: 100px 60px;
+    background: linear-gradient(135deg, #0F0C00 0%, var(--black2) 50%, #0F0C00 100%);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    text-align: center; position: relative; overflow: hidden;
+  }
+  #newsletter::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(201,168,76,0.06) 0%, transparent 70%);
+  }
+  .newsletter-form { display: flex; gap: 0; max-width: 480px; margin: 40px auto 0; }
+  .newsletter-form input {
+    flex: 1; padding: 16px 24px;
+    background: rgba(201,168,76,0.06); border: 1px solid var(--border);
+    color: var(--off-white); font-size: 13px; font-family: 'Raleway', sans-serif;
+    outline: none; transition: border-color 0.3s;
+    letter-spacing: 0.05em;
+  }
+  .newsletter-form input:focus { border-color: var(--gold); }
+  .newsletter-form input::placeholder { color: var(--text-muted); }
+  .newsletter-form button {
+    padding: 16px 32px; background: var(--gold); border: none;
+    color: var(--black); font-size: 10px; letter-spacing: 0.3em;
+    text-transform: uppercase; font-weight: 500; cursor: pointer;
+    transition: background 0.3s;
+  }
+  .newsletter-form button:hover { background: var(--gold-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 80px 60px 40px;
+    border-top: 1px solid var(--border);
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+  .footer-brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 300;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 20px; letter-spacing: 0.2em;
+  }
+  .footer-about { font-size: 13px; color: var(--text-muted); line-height: 1.9; max-width: 260px; font-weight: 300; }
+  .footer-col-title {
+    font-size: 10px; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 24px; font-weight: 500;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 12px; }
+  .footer-links a {
+    color: var(--text-muted); text-decoration: none;
+    font-size: 13px; transition: color 0.3s; font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-bottom {
+    border-top: 1px solid var(--border); padding-top: 32px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy { font-size: 11px; color: var(--text-muted); letter-spacing: 0.15em; }
+  .social-links { display: flex; gap: 20px; }
+  .social-link {
+    width: 36px; height: 36px; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-muted); font-size: 13px; text-decoration: none;
+    transition: all 0.3s; letter-spacing: 0;
+  }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── ADMIN PANEL ── */
+  #admin-panel {
+    position: fixed; right: 0; top: 0; bottom: 0; z-index: 8000;
+    width: 420px;
+    background: var(--black2);
+    border-left: 1px solid var(--border);
+    transform: translateX(100%);
+    transition: transform 0.5s cubic-bezier(.25,.46,.45,.94);
+    display: flex; flex-direction: column;
+    box-shadow: -20px 0 60px rgba(0,0,0,0.5);
+  }
+  #admin-panel.open { transform: translateX(0); }
+  .admin-header {
+    padding: 28px 28px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .admin-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 300; letter-spacing: 0.1em;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .admin-close {
+    background: none; border: none; color: var(--text-muted);
+    font-size: 18px; cursor: pointer; transition: color 0.3s;
+  }
+  .admin-close:hover { color: var(--gold); }
+  .admin-body { flex: 1; overflow-y: auto; padding: 24px 28px; }
+  .admin-body::-webkit-scrollbar { width: 4px; }
+  .admin-body::-webkit-scrollbar-track { background: var(--black3); }
+  .admin-body::-webkit-scrollbar-thumb { background: var(--gold-dim); }
+  .admin-section { margin-bottom: 32px; }
+  .admin-section-title {
+    font-size: 9px; letter-spacing: 0.5em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px; font-weight: 500;
+  }
+  .admin-product {
+    background: var(--black3); border: 1px solid var(--border);
+    padding: 16px; margin-bottom: 12px; position: relative;
+  }
+  .admin-product-top { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+  .admin-product-img {
+    width: 60px; height: 60px; object-fit: cover;
+    background: var(--black); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .admin-product-name { font-size: 13px; font-weight: 400; margin-bottom: 4px; }
+  .admin-product-price { font-size: 11px; color: var(--gold); }
+  .admin-upload-btn {
+    width: 100%; padding: 10px;
+    border: 1px dashed rgba(201,168,76,0.4);
+    background: transparent; color: var(--gold);
+    font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.3s; font-family: 'Raleway', sans-serif;
+    margin-bottom: 8px;
+  }
+  .admin-upload-btn:hover { background: rgba(201,168,76,0.08); }
+  .admin-input {
+    width: 100%; padding: 10px 14px;
+    background: rgba(201,168,76,0.05); border: 1px solid var(--border);
+    color: var(--off-white); font-size: 12px; font-family: 'Raleway', sans-serif;
+    outline: none; margin-bottom: 8px; transition: border-color 0.3s;
+  }
+  .admin-input:focus { border-color: var(--gold); }
+  .admin-save {
+    width: 100%; padding: 12px;
+    background: var(--gold); border: none;
+    color: var(--black); font-size: 10px; letter-spacing: 0.3em;
+    text-transform: uppercase; font-weight: 500; cursor: pointer;
+    font-family: 'Raleway', sans-serif; transition: opacity 0.3s;
+  }
+  .admin-save:hover { opacity: 0.85; }
+  .admin-preview-thumb {
+    width: 100%; aspect-ratio: 1.5; object-fit: cover;
+    display: none; margin-bottom: 8px; border: 1px solid var(--border);
+  }
+
+  /* Admin trigger */
+  #admin-trigger {
+    position: fixed; bottom: 40px; right: 40px; z-index: 7999;
+    width: 52px; height: 52px;
+    background: var(--gold);
+    border: none; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 20px;
+    box-shadow: 0 8px 32px rgba(201,168,76,0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+    color: var(--black);
+  }
+  #admin-trigger:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 40px rgba(201,168,76,0.45);
+  }
+  #admin-trigger span { font-size: 11px; font-weight: 600; }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s, transform 0.8s cubic-bezier(.25,.46,.45,.94); }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed; bottom: 110px; right: 40px; z-index: 9999;
+    background: var(--gold); color: var(--black);
+    padding: 14px 24px; font-size: 12px; letter-spacing: 0.2em;
+    text-transform: uppercase; font-weight: 500;
+    transform: translateY(80px); opacity: 0;
+    transition: all 0.4s cubic-bezier(.25,.46,.45,.94);
+  }
+  #toast.show { transform: translateY(0); opacity: 1; }
+
+  @media (max-width: 1024px) {
+    nav { padding: 20px 24px; }
+    nav.scrolled { padding: 14px 24px; }
+    .hero-content { padding: 0 24px; }
+    #collection { padding: 80px 24px; }
+    .product-grid { grid-template-columns: repeat(2,1fr); }
+    .product-card:first-child { grid-row: auto; }
+    #about { padding: 80px 24px; grid-template-columns: 1fr; gap: 40px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .features { grid-template-columns: repeat(2,1fr); }
+    #admin-panel { width: 100%; max-width: 420px; }
+  }
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .product-grid { grid-template-columns: 1fr; }
+    #newsletter { padding: 60px 24px; }
+    footer { padding: 60px 24px 32px; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .features { grid-template-columns: 1fr; }
+    .newsletter-form { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- TOAST -->
+<div id="toast">✓ Savatchaga qo'shildi</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">GLACÉ</a>
+  <ul class="nav-links">
+    <li><a href="#collection">Kolleksiya</a></li>
+    <li><a href="#about">Brend haqida</a></li>
+    <li><a href="#newsletter">Yangiliklar</a></li>
+  </ul>
+  <div class="nav-right">
+    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <div style="display:flex;align-items:flex-start">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20" onclick="showToast('Savatcha ochildi')"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" x2="21" y1="6" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <div class="cart-badge">3</div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow reveal">Yangi Kolleksiya 2025</div>
+    <h1 class="hero-title reveal" style="transition-delay:0.1s">
+      <span>Muzday</span>
+      <em>Chiroyli</em>
+    </h1>
+    <p class="hero-desc reveal" style="transition-delay:0.2s">
+      Dunyoning eng noyob materiallaridan yaratilgan, vaqt sinovidan o'tgan elegantlik. Har bir buyum — san'at asari.
+    </p>
+    <div class="hero-actions reveal" style="transition-delay:0.3s">
+      <a href="#collection" class="btn-primary"><span>Kolleksiyani ko'rish</span></a>
+      <a href="#about" class="btn-ghost">Brend haqida</a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marquee">
+    <span>Yangi Kolleksiya 2025</span><span class="dot">◆</span>
+    <span>Bepul Yetkazib Berish</span><span class="dot">◆</span>
+    <span>Ekskluziv Dizayn</span><span class="dot">◆</span>
+    <span>Luxury Quality</span><span class="dot">◆</span>
+    <span>Handcrafted Perfection</span><span class="dot">◆</span>
+    <span>Yangi Kolleksiya 2025</span><span class="dot">◆</span>
+    <span>Bepul Yetkazib Berish</span><span class="dot">◆</span>
+    <span>Ekskluziv Dizayn</span><span class="dot">◆</span>
+    <span>Luxury Quality</span><span class="dot">◆</span>
+    <span>Handcrafted Perfection</span><span class="dot">◆</span>
+  </div>
+</div>
+
+<!-- COLLECTION -->
+<section id="collection">
+  <div class="collection-header reveal">
+    <div>
+      <div class="section-label">Eng yangi</div>
+      <h2 class="section-title">Ekskluziv <span class="accent">Kolleksiya</span></h2>
+      <p class="section-sub">Har bir buyum qo'l bilan ishlab chiqarilgan. Faqat eng yaxshi materiallar.</p>
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterProducts('all',this)">Barchasi</button>
+      <button class="filter-tab" onclick="filterProducts('bags',this)">Sumkalar</button>
+      <button class="filter-tab" onclick="filterProducts('accessories',this)">Aksessuarlar</button>
+      <button class="filter-tab" onclick="filterProducts('jewelry',this)">Zargarlik</button>
+    </div>
+  </div>
+  <div class="product-grid reveal" id="product-grid">
+    <!-- Cards rendered by JS -->
+  </div>
+</section>
+
+<!-- FEATURES -->
+<div class="features">
+  <div class="feature-item reveal">
+    <div class="feature-num">01</div>
+    <div class="feature-title">Qo'l Ishlangan</div>
+    <div class="feature-text">Har bir mahsulot tajribali ustalar tomonidan qo'l bilan yaratilgan.</div>
+  </div>
+  <div class="feature-item reveal" style="transition-delay:0.1s">
+    <div class="feature-num">02</div>
+    <div class="feature-title">Premium Materiallar</div>
+    <div class="feature-text">Italiya charm, Frantsiya ipak va noyob qimmatbaho toshlar ishlatiladi.</div>
+  </div>
+  <div class="feature-item reveal" style="transition-delay:0.2s">
+    <div class="feature-num">03</div>
+    <div class="feature-title">Eksklyuziv Kafolat</div>
+    <div class="feature-text">Har bir buyumga 5 yillik kafolat beriladi va pulsiz ta'mirlash xizmati.</div>
+  </div>
+  <div class="feature-item reveal" style="transition-delay:0.3s">
+    <div class="feature-num">04</div>
+    <div class="feature-title">Premium Qadoqlash</div>
+    <div class="feature-text">Har bir buyum maxsus charm qutida, ipak mato bilan o'ralgan holda yetkaziladi.</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual reveal">
+    <div class="about-img-placeholder">
+      <canvas id="about-3d" width="400" height="500" style="width:100%;height:100%"></canvas>
+    </div>
+    <div class="about-ornament"></div>
+    <div class="about-tag">
+      <span class="about-tag-num">12</span>
+      <span class="about-tag-label">Yil tajriba</span>
+    </div>
+  </div>
+  <div class="about-content reveal" style="transition-delay:0.15s">
+    <div class="section-label">Bizning hikoyamiz</div>
+    <h2 class="section-title">Moz <span class="accent">va Elegantlik</span><br>bir joyda</h2>
+    <p style="font-size:15px;color:var(--text-muted);line-height:1.9;font-weight:300;margin:24px 0">
+      GLACÉ 2013-yilda Parijda tug'ildi. Biz dunyoning eng chiroyli materiallarini tanlab, 
+      ularni Markaziy Osiyo estetikasi bilan uyg'unlashtirdik.
+    </p>
+    <p style="font-size:15px;color:var(--text-muted);line-height:1.9;font-weight:300;margin-bottom:32px">
+      Har bir kolleksiya — bu yillar davomida to'plangan bilim, mehr va san'atning meyvasi.
+    </p>
+    <div class="about-stats">
+      <div class="stat-item"><div class="stat-num">4,800+</div><div class="stat-label">Baxtli mijozlar</div></div>
+      <div class="stat-item"><div class="stat-num">37</div><div class="stat-label">Noyob kolleksiya</div></div>
+      <div class="stat-item"><div class="stat-num">12</div><div class="stat-label">Yil tajriba</div></div>
+      <div class="stat-item"><div class="stat-num">5★</div><div class="stat-label">O'rtacha baho</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter">
+  <div style="position:relative;z-index:1">
+    <div class="section-label" style="justify-content:center">Eksklyuziv taklif</div>
+    <h2 class="section-title" style="text-align:center">Yangi kolleksiyalardan <span class="accent">birinchi xabardor bo'ling</span></h2>
+    <p style="text-align:center;color:var(--text-muted);font-size:14px;margin-top:16px">
+      Obuna bo'ling va maxsus chegirmalar va yangi kolleksiya previewlarini oling
+    </p>
+    <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+      <input type="email" placeholder="Email manzilingiz..." />
+      <button type="submit">Obuna</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">GLACÉ</div>
+      <p class="footer-about">Muzday chiroyli. Frantsuzcha nafislik, Sharqning issiq mehmondo'stligi bilan uyg'unlashgan luxury brend.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Kolleksiya</div>
+      <ul class="footer-links">
+        <li><a href="#">Sumkalar</a></li>
+        <li><a href="#">Aksessuarlar</a></li>
+        <li><a href="#">Zargarlik</a></li>
+        <li><a href="#">Kiyimlar</a></li>
+        <li><a href="#">Sale</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Ma'lumot</div>
+      <ul class="footer-links">
+        <li><a href="#">Biz haqimizda</a></li>
+        <li><a href="#">Kafolat</a></li>
+        <li><a href="#">Qaytarish</a></li>
+        <li><a href="#">Yetkazib berish</a></li>
+        <li><a href="#">Kontakt</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Aloqa</div>
+      <ul class="footer-links">
+        <li><a href="#">+998 90 123 45 67</a></li>
+        <li><a href="#">info@glace.uz</a></li>
+        <li><a href="#">Toshkent, Uzbekiston</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 GLACÉ. Barcha huquqlar himoyalangan.</div>
+    <div class="social-links">
+      <a href="#" class="social-link">In</a>
+      <a href="#" class="social-link">Tg</a>
+      <a href="#" class="social-link">Ig</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ADMIN PANEL -->
+<div id="admin-panel">
+  <div class="admin-header">
+    <div class="admin-title">Admin Panel</div>
+    <button class="admin-close" onclick="toggleAdmin()">✕</button>
+  </div>
+  <div class="admin-body" id="admin-body">
+    <div class="admin-section">
+      <div class="admin-section-title">Mahsulotlarni boshqarish</div>
+      <div id="admin-products-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-box">
+    <div class="modal-3d" id="modal-3d-container">
+      <canvas id="modal-canvas"></canvas>
+    </div>
+    <div class="modal-details" id="modal-details">
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN TRIGGER -->
+<button id="admin-trigger" onclick="toggleAdmin()" title="Admin Panel">
+  <span>⚙</span>
+</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ── DATA ──
+const PRODUCTS = [
+  { id:1, name:'Nocturne Tote', category:'bags', price:'$1,290', oldPrice:'$1,590', color:0xC9A84C, shape:'tote', desc:'Italiya qo\'lda oshlanmas terisi. Oltin rang metallar. Har bir chokda nafislik.', sizes:['XS','S','M','L'] },
+  { id:2, name:'Éclat Clutch', category:'bags', price:'$890', oldPrice:'', color:0x2C2010, shape:'clutch', desc:'Kichkina, ammo ko\'z-ko\'zga tushmaydigan. Kechki tadbirlar uchun ideal.', sizes:['One Size'] },
+  { id:3, name:'Lumière Chain', category:'jewelry', price:'$2,450', oldPrice:'$2,800', color:0xE8D18A, shape:'ring', desc:'18 karatli oltin va tabiiy brilyantlar bilan. Sertifikatlangan GIA.', sizes:['XS','S','M','L','XL'] },
+  { id:4, name:'Velours Scarf', category:'accessories', price:'$380', oldPrice:'', color:0x1A1A1A, shape:'box', desc:'Kashmirdan to\'qilgan. Frantsuz dizayni. Faqat qo\'lda yuviladi.', sizes:['Standart'] },
+  { id:5, name:'Minuit Belt', category:'accessories', price:'$520', oldPrice:'$640', color:0x8C6D2F, shape:'cylinder', desc:'Italiya charm. Oltin rang buckle. Ikki tomonlama.', sizes:['S','M','L','XL'] },
+];
+
+let adminImages = {};
+let scenes = {};
+let currentModalProduct = null;
+
+// ── 3D HELPER ──
+function create3DScene(canvas, product, autoRotate=true) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.2;
+
+  const w = canvas.parentElement?.clientWidth || canvas.clientWidth || 300;
+  const h = canvas.parentElement?.clientHeight || canvas.clientHeight || 300;
+  renderer.setSize(w, h);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(40, w/h, 0.1, 100);
+  camera.position.set(0, 0.5, 4);
+  camera.lookAt(0,0,0);
+
+  // Lighting — luxury gold rim light
+  const ambient = new THREE.AmbientLight(0xffffff, 0.4);
+  scene.add(ambient);
+  const key = new THREE.DirectionalLight(0xFFF5E0, 1.8);
+  key.position.set(3, 5, 3);
+  key.castShadow = true;
+  scene.add(key);
+  const rim = new THREE.PointLight(0xC9A84C, 2.5, 20);
+  rim.position.set(-3, 2, -2);
+  scene.add(rim);
+  const fill = new THREE.DirectionalLight(0xE8D18A, 0.6);
+  fill.position.set(-2, -1, 2);
+  scene.add(fill);
+
+  // Material
+  const mat = new THREE.MeshStandardMaterial({
+    color: product.color,
+    metalness: product.shape==='ring' ? 0.95 : 0.35,
+    roughness: product.shape==='ring' ? 0.1 : 0.45,
+    envMapIntensity: 1.0
+  });
+
+  // Geometry by shape
+  let geo, mesh;
+  if (product.shape === 'tote') {
+    const g = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.8, 0.5, 4,4,4), mat);
+    body.castShadow = true;
+    const handleMat = new THREE.MeshStandardMaterial({ color: 0xE8D18A, metalness: 0.8, roughness: 0.15 });
+    const h1 = new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.04, 8, 24, Math.PI), handleMat);
+    h1.position.set(-0.35, 0.95, 0); h1.rotation.z = 0;
+    const h2 = h1.clone(); h2.position.x = 0.35;
+    g.add(body, h1, h2);
+    scene.add(g); mesh = g;
+  } else if (product.shape === 'clutch') {
+    const g = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.0, 0.3), mat);
+    const clasp = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.08, 32),
+      new THREE.MeshStandardMaterial({ color: 0xE8D18A, metalness: 0.95, roughness: 0.05 }));
+    clasp.position.set(0, 0.35, 0.2); clasp.rotation.x = Math.PI/2;
+    g.add(body, clasp); scene.add(g); mesh = g;
+  } else if (product.shape === 'ring') {
+    const g = new THREE.Group();
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.12, 16, 64), mat);
+    const gemMat = new THREE.MeshStandardMaterial({ color: 0xADD8E6, metalness: 0.1, roughness: 0.0, transparent: true, opacity: 0.85 });
+    const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.18), gemMat);
+    gem.position.set(0, 0.72, 0);
+    g.add(ring, gem); scene.add(g); mesh = g; camera.position.z = 3;
+  } else if (product.shape === 'cylinder') {
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 2.4, 32), mat);
+    const buckle = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.05, 8, 24),
+      new THREE.MeshStandardMaterial({ color: 0xE8D18A, metalness: 0.9, roughness: 0.1 }));
+    buckle.position.y = 0.9; buckle.rotation.x = Math.PI/2;
+    const g = new THREE.Group();
+    g.add(body, buckle); scene.add(g); mesh = g;
+  } else {
+    mesh = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.0, 0.8), mat);
+    scene.add(mesh);
+  }
+
+  // Floor reflection
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(10, 10),
+    new THREE.MeshStandardMaterial({ color: 0x111111, metalness: 0.1, roughness: 0.9 })
+  );
+  floor.rotation.x = -Math.PI/2; floor.position.y = -1.4; floor.receiveShadow = true;
+  scene.add(floor);
+
+  let frameId;
+  let drag = false, lastX = 0, rotY = 0;
+  canvas.addEventListener('mousedown', e => { drag = true; lastX = e.clientX; });
+  canvas.addEventListener('mousemove', e => { if(drag) { rotY += (e.clientX - lastX)*0.008; lastX = e.clientX; } });
+  canvas.addEventListener('mouseup', () => drag = false);
+
+  function animate() {
+    frameId = requestAnimationFrame(animate);
+    if (!drag && autoRotate) rotY += 0.006;
+    if (mesh) {
+      if (mesh.rotation) { mesh.rotation.y = rotY; }
+    }
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  return { renderer, scene, camera, stop: () => cancelAnimationFrame(frameId) };
+}
+
+// ── RENDER PRODUCTS ──
+function renderProducts(filter='all') {
+  const grid = document.getElementById('product-grid');
+  grid.innerHTML = '';
+  const filtered = filter==='all' ? PRODUCTS : PRODUCTS.filter(p=>p.category===filter);
+  filtered.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'product-card reveal';
+    card.style.transitionDelay = (i*0.07)+'s';
+    card.dataset.category = p.category;
+    const adminImg = adminImages[p.id];
+    card.innerHTML = `
+      <div class="product-3d-wrapper">
+        ${adminImg
+          ? `<img src="${adminImg}" style="width:100%;height:100%;object-fit:cover" />`
+          : `<canvas class="product-3d-canvas" id="canvas-${p.id}" data-pid="${p.id}"></canvas>`
+        }
+      </div>
+      <div class="product-overlay">
+        <button class="overlay-btn" onclick="openModal(${p.id})">Tezkor ko'rish</button>
+        <button class="overlay-btn" style="margin-left:8px" onclick="addToCart(event,'${p.name}')">Savatchaga</button>
+      </div>
+      <div class="product-info">
+        <div class="product-category">${getCategoryLabel(p.category)}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-price"><strong>${p.price}</strong>${p.oldPrice?`<s style="font-size:12px">${p.oldPrice}</s>`:''}</div>
+      </div>`;
+    grid.appendChild(card);
+  });
+
+  // Observe reveals
+  setTimeout(() => {
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    // Init 3D on cards
+    filtered.forEach(p => {
+      if (!adminImages[p.id]) {
+        const canvas = document.getElementById('canvas-'+p.id);
+        if (canvas && !scenes['product-'+p.id]) {
+          scenes['product-'+p.id] = create3DScene(canvas, p, true);
+        }
+      }
+    });
+  }, 60);
+}
+
+function getCategoryLabel(c) {
+  const map = { bags:'Sumkalar', accessories:'Aksessuarlar', jewelry:'Zargarlik' };
+  return map[c] || c;
+}
+
+function filterProducts(cat, btn) {
+  document.querySelectorAll('.filter-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+// ── MODAL ──
+let modalScene = null;
+function openModal(pid) {
+  const p = PRODUCTS.find(x=>x.id===pid);
+  if (!p) return;
+  currentModalProduct = p;
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+
+  // Details
+  const d = document.getElementById('modal-details');
+  d.innerHTML = `
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <div class="modal-cat">${getCategoryLabel(p.category)}</div>
+    <div class="modal-title">${p.name}</div>
+    <div class="modal-price-wrap">
+      <div class="modal-price">${p.price}</div>
+      ${p.oldPrice?`<div class="modal-price-old">${p.oldPrice}</div>`:''}
+    </div>
+    <p class="modal-desc">${p.desc}</p>
+    <div class="modal-divider"></div>
+    <div class="modal-sizes">
+      <div class="modal-sizes-label">O'lcham tanlang</div>
+      <div class="size-opts">
+        ${p.sizes.map((s,i)=>`<button class="size-opt${i===0?' sel':''}" onclick="selectSize(this)">${s}</button>`).join('')}
+      </div>
+    </div>
+    <button class="modal-add" onclick="addToCart(event,'${p.name}')">Savatchaga qo'shish</button>
+    <button class="modal-wish">♡ Istaklar ro'yxatiga</button>`;
+
+  // 3D
+  const c3d = document.getElementById('modal-3d-container');
+  c3d.innerHTML = '<canvas id="modal-canvas" style="width:100%;height:100%"></canvas>';
+  const canvas = document.getElementById('modal-canvas');
+  const adminImg = adminImages[pid];
+  if (adminImg) {
+    c3d.innerHTML = `<img src="${adminImg}" style="width:100%;height:100%;object-fit:cover">`;
+  } else {
+    if (modalScene) modalScene.stop();
+    setTimeout(() => {
+      canvas.width = c3d.clientWidth;
+      canvas.height = c3d.clientHeight;
+      modalScene = create3DScene(canvas, p, true);
+    }, 80);
+  }
+}
+
+function closeModal(e) { if (e.target === document.getElementById('modal-overlay')) closeModalDirect(); }
+function closeModalDirect() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+  if (modalScene) { modalScene.stop(); modalScene = null; }
+}
+function selectSize(btn) {
+  btn.closest('.size-opts').querySelectorAll('.size-opt').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+// ── ADMIN ──
+function toggleAdmin() {
+  document.getElementById('admin-panel').classList.toggle('open');
+  renderAdminList();
+}
+
+function renderAdminList() {
+  const list = document.getElementById('admin-products-list');
+  list.innerHTML = PRODUCTS.map(p => `
+    <div class="admin-product" id="ap-${p.id}">
+      <div class="admin-product-top">
+        <div class="admin-product-img" id="api-${p.id}" style="overflow:hidden">
+          ${adminImages[p.id]
+            ? `<img src="${adminImages[p.id]}" style="width:100%;height:100%;object-fit:cover">`
+            : `<canvas width="60" height="60" id="admin-canvas-${p.id}"></canvas>`}
+        </div>
+        <div>
+          <div class="admin-product-name" id="apn-${p.id}">${p.name}</div>
+          <div class="admin-product-price" id="app-${p.id}">${p.price}</div>
+        </div>
+      </div>
+      <img id="preview-${p.id}" class="admin-preview-thumb" />
+      <input class="admin-input" id="inp-name-${p.id}" placeholder="Nomi" value="${p.name}" />
+      <input class="admin-input" id="inp-price-${p.id}" placeholder="Narxi" value="${p.price}" />
+      <input type="file" accept="image/*" id="file-${p.id}" style="display:none" onchange="previewImage(${p.id})" />
+      <button class="admin-upload-btn" onclick="document.getElementById('file-${p.id}').click()">📷 Rasm yuklash</button>
+      <button class="admin-save" onclick="saveProduct(${p.id})">Saqlash</button>
+    </div>`).join('');
+
+  // Mini 3D in admin
+  setTimeout(() => {
+    PRODUCTS.forEach(p => {
+      if (!adminImages[p.id]) {
+        const c = document.getElementById('admin-canvas-'+p.id);
+        if (c && !scenes['admin-'+p.id]) {
+          scenes['admin-'+p.id] = create3DScene(c, p, true);
+        }
+      }
+    });
+  }, 80);
+}
+
+function previewImage(pid) {
+  const file = document.getElementById('file-'+pid).files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const prev = document.getElementById('preview-'+pid);
+    prev.src = e.target.result;
+    prev.style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+}
+
+function saveProduct(pid) {
+  const nameEl = document.getElementById('inp-name-'+pid);
+  const priceEl = document.getElementById('inp-price-'+pid);
+  const fileEl = document.getElementById('file-'+pid);
+  const p = PRODUCTS.find(x=>x.id===pid);
+  if (nameEl.value) p.name = nameEl.value;
+  if (priceEl.value) p.price = priceEl.value;
+
+  const file = fileEl.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = e => {
+      adminImages[pid] = e.target.result;
+      applyProductUpdate(pid);
+    };
+    reader.readAsDataURL(file);
+  } else {
+    applyProductUpdate(pid);
+  }
+}
+
+function applyProductUpdate(pid) {
+  showToast('✓ Mahsulot yangilandi');
+  renderProducts('all');
+  renderAdminList();
+}
+
+// ── ADD TO CART ──
+function addToCart(e, name) {
+  if (e) e.stopPropagation();
+  showToast('✓ ' + name + ' qo\'shildi');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+// ── NEWSLETTER ──
+function handleNewsletter(e) {
+  e.preventDefault();
+  showToast('✓ Obuna bo\'ldingiz!');
+  e.target.reset();
+}
+
+// ── SCROLL REVEAL ──
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1 });
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 80);
+});
+
+// ── CURSOR ──
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cursor.style.left=mx+'px'; cursor.style.top=my+'px'; });
+(function animRing() {
+  rx += (mx-rx)*0.12; ry += (my-ry)*0.12;
+  ring.style.left = rx+'px'; ring.style.top = ry+'px';
+  requestAnimationFrame(animRing);
+})();
+document.querySelectorAll('a,button,[class*="card"],[class*="btn"]').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.style.width='18px'; cursor.style.height='18px'; ring.style.width='50px'; ring.style.height='50px'; ring.style.opacity='0.5'; });
+  el.addEventListener('mouseleave', () => { cursor.style.width='10px'; cursor.style.height='10px'; ring.style.width='36px'; ring.style.height='36px'; ring.style.opacity='1'; });
+});
+
+// ── ABOUT 3D ──
+function initAbout3D() {
+  const canvas = document.getElementById('about-3d');
+  if (!canvas) return;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth/canvas.clientHeight, 0.1, 100);
+  camera.position.set(0, 1, 5);
+
+  const al = new THREE.AmbientLight(0xffffff, 0.5);
+  scene.add(al);
+  const dl = new THREE.DirectionalLight(0xFFF5DC, 2);
+  dl.position.set(3,5,3); scene.add(dl);
+  const pl = new THREE.PointLight(0xC9A84C, 3, 20);
+  pl.position.set(-2,2,-2); scene.add(pl);
+
+  // Luxury perfume bottle shape
+  const group = new THREE.Group();
+  const bottle = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.5, 0.6, 2.2, 32),
+    new THREE.MeshStandardMaterial({ color:0xC9A84C, metalness:0.1, roughness:0.05, transparent:true, opacity:0.75 })
+  );
+  const neck = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.18, 0.35, 0.5, 32),
+    new THREE.MeshStandardMaterial({ color:0xE8D18A, metalness:0.6, roughness:0.1 })
+  );
+  neck.position.y = 1.35;
+  const cap = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.2, 0.2, 0.4, 32),
+    new THREE.MeshStandardMaterial({ color:0xC9A84C, metalness:0.95, roughness:0.05 })
+  );
+  cap.position.y = 1.85;
+  group.add(bottle, neck, cap);
+  scene.add(group);
+
+  let ry=0;
+  (function a() { requestAnimationFrame(a); ry+=0.005; group.rotation.y=ry; group.position.y=Math.sin(ry*0.5)*0.08; renderer.render(scene,camera); })();
+}
+
+// ── INIT ──
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+renderProducts('all');
+setTimeout(initAbout3D, 300);
+</script>
+</body>
+</html>
